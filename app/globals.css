@@ -1,26 +1,1703 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@300;400;500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@300;400;500;700&display=swap");
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =====================================================
+   LOCAL FONTS
+===================================================== */
+
+@font-face {
+  font-family: "Friends";
+
+  src: url("/fonts/Friends.ttf")
+    format("truetype");
+
+  font-weight: 400;
+  font-style: normal;
+
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+@font-face {
+  font-family: "BigBang";
+
+  src: url("/fonts/Muro.otf")
+    format("opentype");
+
+  font-weight: 400;
+  font-style: normal;
+
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+  box-sizing: border-box;
 }
+
+
+html {
+  scroll-behavior: smooth;
+}
+
 
 body {
+  margin: 0;
+  padding: 0;
+
+  overflow-x: hidden;
+
+  background: #d9c9e8;
+}
+
+
+/* =====================================================
+   WEBSITE
+===================================================== */
+
+.website {
+  position: relative;
+
+  min-height: 1000vh;
+
+  color: var(--text);
+}
+
+
+/* =====================================================
+   FIXED BACKGROUND
+===================================================== */
+
+.background {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 0;
+
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+  transition:
+    background 0.15s linear;
+}
+
+
+/* =====================================================
+   FIXED IMAGE
+===================================================== */
+
+.visual-layer {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+
+.image-wrapper {
+  position: relative;
+
+  width: 410px;
+
+  height: 500px;
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.scene-image {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  border: 1px solid
+    rgba(100, 70, 80, 0.35);
+
+  transition:
+    opacity 0.08s linear;
+}
+
+
+.next-image {
+  z-index: 2;
+}
+
+
+/* =====================================================
+   FRIENDS FRAME
+===================================================== */
+
+.friends-frame {
+  position: absolute;
+
+  z-index: 10;
+
+  pointer-events: none;
+
+  top: -55px;
+
+  left: -55px;
+
+  width: calc(100% + 110px);
+
+  height: calc(100% + 110px);
+
+  transition:
+    opacity 0.12s linear;
+}
+
+
+
+
+/* Main golden rectangle */
+
+.frame-body {
+  position: absolute;
+
+  inset: 30px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f6d85d,
+      #c28c1b 35%,
+      #f5d24d 60%,
+      #b77c12
+    );
+
+  border: 4px solid #916516;
+
+  box-shadow:
+    0 0 0 4px #e8bd3c,
+    0 10px 25px
+      rgba(90, 60, 10, 0.2);
+}
+
+
+/* Inner opening */
+
+.frame-body::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 10px;
+
+  border: 3px solid #f8df73;
+
+  box-shadow:
+    inset 0 0 0 2px #a36f12;
+}
+
+
+/* =====================================================
+   FRAME SIDES
+===================================================== */
+
+.frame-top,
+.frame-bottom {
+  position: absolute;
+
+  left: 70px;
+
+  right: 70px;
+
+  height: 40px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #f6d75b,
+      #c08a1d
+    );
+
+  border: 4px solid #946718;
+}
+
+
+.frame-top {
+  top: 3px;
+}
+
+
+.frame-bottom {
+  bottom: 3px;
+}
+
+
+.frame-left,
+.frame-right {
+  position: absolute;
+
+  top: 70px;
+
+  bottom: 70px;
+
+  width: 40px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      to right,
+      #f6d75b,
+      #c08a1d
+    );
+
+  border: 4px solid #946718;
+}
+
+
+.frame-left {
+  left: 3px;
+}
+
+
+.frame-right {
+  right: 3px;
+}
+
+
+/* =====================================================
+   ORNATE CORNERS
+===================================================== */
+
+.corner {
+  position: absolute;
+
+  width: 75px;
+
+  height: 75px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #f6d85c 0 28%,
+      #c08b20 30% 45%,
+      #f5d15a 47% 65%,
+      #a87516 68% 72%,
+      transparent 74%
+    );
+
+  border: 4px solid #946718;
+
+  box-shadow:
+    inset 0 0 0 4px #f6dc6d;
+}
+
+
+.corner-tl {
+  top: -5px;
+  left: -5px;
+}
+
+
+.corner-tr {
+  top: -5px;
+  right: -5px;
+}
+
+
+.corner-bl {
+  bottom: -5px;
+  left: -5px;
+}
+
+
+.corner-br {
+  bottom: -5px;
+  right: -5px;
+}
+
+/* =====================================================
+   BIG BANG ORBIT
+===================================================== */
+
+.bigbang-orbit{
+
+  position:absolute;
+
+  inset:-75px;
+
+  width:calc(100% + 150px);
+
+  height:calc(100% + 150px);
+
+  z-index:12;
+
+  overflow:visible;
+
+  pointer-events:none;
+
+  transition:opacity .35s ease;
+
+  animation:
+    orbitRotate 18s linear infinite;
+
+}
+
+
+.orbit{
+
+  fill:none;
+
+  stroke:#f2c94c;
+
+  stroke-width:4;
+
+  stroke-linecap:round;
+
+  filter:url(#glow);
+
+}
+
+
+.orbit1{
+
+  opacity:.95;
+
+}
+
+
+.orbit2{
+
+  opacity:.75;
+
+}
+
+
+.orbit3{
+
+  opacity:.55;
+
+}
+
+
+.electron{
+
+  fill:#ffe781;
+
+  filter:url(#glow);
+
+}
+
+
+.electron1{
+
+  animation:
+    electron1 6s linear infinite;
+
+}
+
+
+.electron2{
+
+  animation:
+    electron2 6s linear infinite;
+
+}
+
+
+.electron3{
+
+  animation:
+    electron3 6s linear infinite;
+
+}
+
+
+/* ===========================
+   ROTATION
+=========================== */
+
+@keyframes orbitRotate{
+
+  from{
+
+    transform:rotate(0deg);
+
+  }
+
+  to{
+
+    transform:rotate(360deg);
+
+  }
+
+}
+
+
+/* ===========================
+   ELECTRONS
+=========================== */
+
+@keyframes electron1{
+
+  0%{
+
+    transform:translate(0px,0px);
+
+  }
+
+  25%{
+
+    transform:translate(18px,8px);
+
+  }
+
+  50%{
+
+    transform:translate(0px,16px);
+
+  }
+
+  75%{
+
+    transform:translate(-18px,8px);
+
+  }
+
+  100%{
+
+    transform:translate(0px,0px);
+
+  }
+
+}
+
+
+@keyframes electron2{
+
+  0%{
+
+    transform:translate(0px,0px);
+
+  }
+
+  25%{
+
+    transform:translate(-15px,15px);
+
+  }
+
+  50%{
+
+    transform:translate(-28px,0px);
+
+  }
+
+  75%{
+
+    transform:translate(-15px,-15px);
+
+  }
+
+  100%{
+
+    transform:translate(0px,0px);
+
+  }
+
+}
+
+
+@keyframes electron3{
+
+  0%{
+
+    transform:translate(0px,0px);
+
+  }
+
+  25%{
+
+    transform:translate(15px,-15px);
+
+  }
+
+  50%{
+
+    transform:translate(0px,-28px);
+
+  }
+
+  75%{
+
+    transform:translate(-15px,-15px);
+
+  }
+
+  100%{
+
+    transform:translate(0px,0px);
+
+  }
+
+}
+
+/* =====================================================
+   TOP LABEL
+===================================================== */
+
+.top-label {
+  position: fixed;
+
+  top: 35px;
+
+  left: 50%;
+
+  transform:
+    translateX(-50%);
+
+  z-index: 20;
+
+  font-family:
+    "DM Sans",
+    sans-serif;
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+  letter-spacing: 0.28em;
+
+  white-space: nowrap;
+
+  opacity: 0.7;
+}
+
+
+/* =====================================================
+   STORY
+===================================================== */
+
+.story {
+  position: relative;
+  z-index: 5;
+}
+
+.story-section {
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+}
+
+.story-content {
+  width: 100%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding-left: 2vw;
+  padding-right: 6vw;
+
+  gap: 7vw;
+}
+
+/* ===========================
+   LEFT COLUMN
+=========================== */
+
+.story h1 {
+  margin: 0;
+
+  width: 520px;
+  flex-shrink: 0;
+
+  line-height: 0.9;
+}
+
+.story h1 span {
+  display: inline-block;
+}
+
+/* ===========================
+   RIGHT COLUMN
+=========================== */
+
+.story-paragraph {
+  width: 380px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: flex-end;
+}
+
+.story-paragraph p {
+  margin: 0;
+
+  text-align: left;
+
+  line-height: 1.6;
+}
+
+/* ===========================
+   SECTION NUMBER
+=========================== */
+
+.section-number {
+  position: absolute;
+
+  top: 90px;
+  left: 2vw;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+
+  opacity: 0.5;
+}
+
+/* ============================================
+   RIGHT PARAGRAPH
+============================================ */
+
+.story-paragraph{
+
+    width:360px;
+
+    flex-shrink:0;
+
+}
+
+.story-paragraph p{
+
+    margin:0;
+
+    line-height:1.6;
+
+}
+
+
+/* =====================================================
+   THEMED PARAGRAPHS
+===================================================== */
+
+.story-paragraph{
+    width:420px;
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+}
+
+.story-paragraph p{
+    margin:0;
+    opacity:.82;
+    white-space:pre-line;
+}
+
+/* FRIENDS */
+
+.paragraph-friends{
+
+    font-family:"Friends",sans-serif;
+
+    font-size:22px;
+
+    line-height:1.55;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+    color:inherit;
+}
+
+
+/* BIG BANG */
+
+.paragraph-bigbang{
+
+    font-family:"BigBang",serif;
+
+    font-size:22px;
+
+    line-height:1.55;
+
+    color:inherit;
+}
+
+
+/* BROOKLYN 99 */
+
+.paragraph-b99{
+
+    font-family:"Bebas Neue",sans-serif;
+
+    font-size:26px;
+
+    line-height:1.55;
+
+    letter-spacing:1.5px;
+
+    text-transform:uppercase;
+
+    color:inherit;
+}
+
+
+/* MODERN FAMILY */
+
+.paragraph-modern{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:30px;
+
+    line-height:1.65;
+
+    font-style:italic;
+
+    font-weight:500;
+
+    color:inherit;
+}
+
+
+/* =====================================================
+   FRIENDS
+===================================================== */
+
+.heading-friends {
+  font-family:
+    "Friends",
+    sans-serif;
+
+  font-weight: 400;
+
+  text-transform: uppercase;
+
+  letter-spacing: -0.025em;
+
+  line-height: 0.88;
+
+   font-size:clamp(44px,5vw,78px);
+}
+
+
+/* =====================================================
+   BIG BANG
+===================================================== */
+
+.heading-bigbang {
+  font-family:
+    "BigBang",
+    serif;
+
+  font-weight: 400;
+
+  line-height: 0.95;
+
+  letter-spacing: -0.02em;
+
+   font-size:clamp(42px,4.8vw,72px);
+}
+
+
+/* =====================================================
+   BROOKLYN 99
+===================================================== */
+
+.heading-b99{
+
+font-family:"Bebas Neue",sans-serif;
+
+
+
+letter-spacing:2px;
+
+line-height:.9;
+
+text-transform:uppercase;
+
+font-size:clamp(46px,5vw,80px);
+
+}
+
+/* =====================================================
+   MODERN FAMILY
+===================================================== */
+
+.heading-modern{
+
+font-family:"Cormorant Garamond",serif;
+
+font-weight:600;
+
+  font-size:clamp(38px,4.2vw,64px);
+
+line-height:.92;
+
+letter-spacing:-1px;
+
+}
+
+.paragraph-friends{
+
+    font-family:"Friends",sans-serif;
+
+    font-size:22px;
+
+    line-height:1.45;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+.paragraph-bigbang{
+
+    font-family:"BigBang",serif;
+
+    font-size:22px;
+
+    line-height:1.45;
+
+}
+
+.paragraph-b99{
+
+    font-family:"Bebas Neue",sans-serif;
+
+    font-size:24px;
+
+    line-height:1.5;
+
+    letter-spacing:1px;
+
+}
+
+.paragraph-modern{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:28px;
+
+    line-height:1.6;
+
+    font-style:italic;
+
+}
+/* =====================================================
+   BROOKLYN 99 DETECTIVE FRAME
+===================================================== */
+
+.b99-frame{
+
+position:absolute;
+
+z-index:11;
+
+pointer-events:none;
+
+top:-32px;
+
+left:-32px;
+
+width:calc(100% + 64px);
+
+height:calc(100% + 64px);
+
+transition:opacity .25s ease;
+
+}
+
+
+
+.b99-border{
+
+position:absolute;
+
+inset:0;
+
+border:8px solid #d6b24c;
+
+box-shadow:
+
+0 0 0 2px #7d6221,
+
+0 0 25px rgba(0,0,0,.45),
+
+inset 0 0 18px rgba(0,0,0,.25);
+
+}
+
+
+
+.tape{
+
+position:absolute;
+
+width:90px;
+
+height:24px;
+
+background:#f3d04d;
+
+opacity:.85;
+
+transform:rotate(-15deg);
+
+}
+
+
+
+.tape-tl{
+
+top:-10px;
+
+left:-10px;
+
+}
+
+
+
+.tape-tr{
+
+top:-10px;
+
+right:-10px;
+
+transform:rotate(15deg);
+
+}
+
+
+
+.tape-bl{
+
+bottom:-10px;
+
+left:-10px;
+
+transform:rotate(15deg);
+
+}
+
+
+
+.tape-br{
+
+bottom:-10px;
+
+right:-10px;
+
+transform:rotate(-15deg);
+
+}
+
+
+
+.evidence-pin{
+
+position:absolute;
+
+width:14px;
+
+height:14px;
+
+border-radius:50%;
+
+background:#c0392b;
+
+box-shadow:
+
+0 0 8px rgba(255,80,80,.5);
+
+}
+
+
+
+.pin1{
+
+top:18px;
+
+left:18px;
+
+}
+
+
+
+.pin2{
+
+top:18px;
+
+right:18px;
+
+}
+
+
+
+.pin3{
+
+bottom:18px;
+
+left:18px;
+
+}
+
+
+
+.pin4{
+
+bottom:18px;
+
+right:18px;
+
+}
+
+/* =====================================================
+   MODERN FAMILY FRAME
+===================================================== */
+
+.modern-frame{
+
+position:absolute;
+
+z-index:12;
+
+pointer-events:none;
+
+top:-34px;
+
+left:-34px;
+
+width:calc(100% + 68px);
+
+height:calc(100% + 68px);
+
+transition:opacity .25s ease;
+
+}
+
+
+
+.modern-wood{
+
+position:absolute;
+
+inset:0;
+
+border:18px solid #8b5e3c;
+
+border-radius:10px;
+
+box-shadow:
+
+0 0 0 4px #5d3b24,
+
+inset 0 0 12px rgba(255,255,255,.08),
+
+0 12px 30px rgba(0,0,0,.25);
+
+}
+
+
+
+.modern-inner{
+
+position:absolute;
+
+top:18px;
+
+left:18px;
+
+right:18px;
+
+bottom:18px;
+
+border:2px solid rgba(255,255,255,.35);
+
+border-radius:4px;
+
+}
+
+
+
+.hanger-line{
+
+position:absolute;
+
+top:-42px;
+
+left:50%;
+
+width:2px;
+
+height:42px;
+
+background:#7a7a7a;
+
+transform:translateX(-50%);
+
+}
+
+
+
+.hanger-hook{
+
+position:absolute;
+
+top:-52px;
+
+left:50%;
+
+width:18px;
+
+height:18px;
+
+border-radius:50%;
+
+background:#8d8d8d;
+
+transform:translateX(-50%);
+
+}
+
+
+
+.leaf{
+
+position:absolute;
+
+font-size:30px;
+
+color:#8d9d63;
+
+opacity:.75;
+
+}
+
+
+
+.leaf-left{
+
+left:-18px;
+
+bottom:22px;
+
+transform:rotate(-25deg);
+
+}
+
+
+
+.leaf-right{
+
+right:-18px;
+
+top:24px;
+
+transform:rotate(25deg);
+
+}
+
+/* =====================================================
+   DECORATIONS
+===================================================== */
+
+.decorations {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 8;
+
+  pointer-events: none;
+}
+
+
+.friends-decoration,
+.bigbang-decoration,
+.b99-decoration,
+.modern-decoration {
+  position: absolute;
+
+  color: var(--accent);
+
+  transition:
+    opacity 0.25s ease;
+}
+
+
+/* =====================================================
+   FRIENDS DECORATIONS
+===================================================== */
+
+.friends-decoration {
+  font-family:
+    "Friends",
+    sans-serif;
+}
+
+
+.coffee {
+  left: 7%;
+
+  top: 38%;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 45px;
+}
+
+
+.star {
+  right: 9%;
+
+  top: 38%;
+
+  font-size: 32px;
+}
+
+
+.heart {
+  right: 10%;
+
+  bottom: 15%;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 58px;
+}
+
+
+/* =====================================================
+   BIG BANG DECORATIONS
+===================================================== */
+
+.bigbang-decoration {
+  font-family:
+    "BigBang",
+    serif;
+}
+
+
+.equation {
+  right: 10%;
+
+  top: 30%;
+
+  font-size: 28px;
+
+  transform: rotate(-6deg);
+}
+
+
+.pi {
+  right: 12%;
+
+  bottom: 25%;
+
+  font-size: 65px;
+}
+
+
+.atom {
+  left: 10%;
+
+  top: 30%;
+
+  font-size: 55px;
+}
+
+
+/* =====================================================
+   B99
+===================================================== */
+
+.b99-decoration {
+  font-family:
+    "Oswald",
+    sans-serif;
+
+  font-weight: 700;
+}
+
+
+.badge {
+  right: 10%;
+
+  top: 30%;
+
+  width: 75px;
+
+  height: 75px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border: 3px solid currentColor;
+
+  border-radius: 50%;
+
+  font-size: 30px;
+}
+
+
+.evidence {
+  right: 12%;
+
+  bottom: 28%;
+
+  padding: 5px 10px;
+
+  border: 1px solid currentColor;
+
+  transform: rotate(-7deg);
+}
+
+
+/* =====================================================
+   MODERN FAMILY
+===================================================== */
+
+.modern-decoration {
+  font-family:
+    "Bodoni Moda",
+    serif;
+}
+
+
+.house {
+  right: 10%;
+
+  top: 30%;
+
+  font-size: 65px;
+}
+
+
+.modern-heart {
+  right: 12%;
+
+  bottom: 20%;
+
+  font-size: 55px;
+}
+
+
+/* =====================================================
+   PROGRESS DOTS
+===================================================== */
+
+.progress {
+  position: fixed;
+
+  right: 25px;
+
+  top: 50%;
+
+  transform:
+    translateY(-50%);
+
+  z-index: 30;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+
+.progress-dot {
+  width: 7px;
+
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+
+  opacity: 0.25;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.progress-dot.active {
+  opacity: 1;
+
+  transform: scale(1.5);
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+  .image-wrapper {
+    width: 52vw;
+
+    height: 48vh;
+  }
+
+
+  .friends-frame {
+    top: -35px;
+
+    left: -35px;
+
+    width: calc(100% + 70px);
+
+    height: calc(100% + 70px);
+  }
+
+
+  .frame-body {
+    inset: 20px;
+  }
+
+
+  .frame-top,
+  .frame-bottom {
+    left: 45px;
+
+    right: 45px;
+
+    height: 28px;
+  }
+
+
+  .frame-left,
+  .frame-right {
+    top: 45px;
+
+    bottom: 45px;
+
+    width: 28px;
+  }
+
+
+  .corner {
+    width: 52px;
+
+    height: 52px;
+  }
+
+
+  .story-content {
+    padding-left: 7vw;
+
+    padding-right: 7vw;
+  }
+
+
+  .story h1 {
+    font-size:
+      clamp(40px, 12vw, 70px);
+  }
+
+
+  .story p {
+    font-size: 14px;
+
+    max-width: 280px;
+  }
+
+
+  .top-label {
+    top: 20px;
+
+    font-size: 8px;
+  }
+
+
+  .progress {
+    right: 10px;
+  }
+}
+/* =====================================================
+   MUSIC START SCREEN
+===================================================== */
+
+.music-start-screen {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: rgba(85, 64, 77, 0.28);
+
+  backdrop-filter: blur(8px);
+
+  -webkit-backdrop-filter: blur(8px);
+}
+
+
+.music-start-card {
+
+  position: relative;
+
+  z-index: 10000;
+
+  width: min(420px, 85vw);
+
+  padding: 42px 36px;
+
+  text-align: center;
+
+  background: #d9c9e8;
+
+  border: 1px solid rgba(85, 64, 77, 0.25);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 25px 80px rgba(50, 30, 50, 0.25);
+
+}
+
+
+.music-start-icon {
+
+  font-size: 48px;
+
+  color: #55404d;
+
+  margin-bottom: 18px;
+
+}
+
+
+.music-start-title {
+
+  font-family: "Friends", sans-serif;
+
+  font-size: 28px;
+
+  letter-spacing: 1px;
+
+  color: #55404d;
+
+  margin-bottom: 8px;
+
+}
+
+
+.music-start-subtitle {
+
+  font-size: 14px;
+
+  color: #756673;
+
+  margin-bottom: 28px;
+
+}
+
+
+.music-start-button {
+
+  border: none;
+
+  padding: 14px 24px;
+
+  border-radius: 999px;
+
+  background: #55404d;
+
+  color: white;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+
+}
+
+
+.music-start-button:hover {
+
+  transform: translateY(-2px);
+
+  opacity: 0.9;
+
+}
+
+
+.music-control {
+
+  position: fixed;
+
+  right: 28px;
+
+  bottom: 28px;
+
+  z-index: 500;
+
+  width: 52px;
+
+  height: 52px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(85, 64, 77, 0.3);
+
+  background: rgba(217, 201, 232, 0.9);
+
+  color: #55404d;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(8px);
+
+  -webkit-backdrop-filter: blur(8px);
+
+  box-shadow:
+    0 8px 25px rgba(50, 30, 50, 0.15);
+
 }
